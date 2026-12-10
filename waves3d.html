@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D plane waves · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html" class="on">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html" class="on" aria-current="page">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html" class="on" aria-current="page">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">3D · Volumes · lesson 15 of 18</p>
+<p class="chapnote"><b>Three dimensions: volumes.</b> In 3D the basic wave is a stack of parallel sheets, and its frequency is a wave vector pointing through them. The spectrum of a volume is itself a volume, a “reciprocal space” where small things become big and repeating things become lattices.</p>
+<article class="lesson" id="waves3d">
+ <div class="txt">
+  <h3>A 3D plane wave: sheets perpendicular to \(\mathbf k\)</h3>
+  <p>Wherever \(\mathbf k\cdot\mathbf r\) has the same value, the wave has the same value. Those points form flat sheets (wavefronts) perpendicular to \(\mathbf k\). The length of \(\mathbf k\) sets how many sheets fit in the box. Animate the phase and the sheets travel along \(\mathbf k\), just as sound or light waves travel through space.</p>
+  <div class="eq">$$b_{\mathbf k}(\mathbf r)=\cos\!\left(\frac{2\pi}{L}\,\mathbf k\cdot\mathbf r+\varphi\right),\qquad \mathbf k\cdot\mathbf r=k_xx+k_yy+k_zz$$</div>
+  <table class="sym">
+   <tr><td>\(\mathbf r=(x,y,z)\)</td><td>a point in the box</td></tr>
+   <tr><td>\(L\)</td><td>box size</td></tr>
+   <tr><td>\(\mathbf k=(k_x,k_y,k_z)\)</td><td>wave vector: cycles across the box along each axis</td></tr>
+   <tr><td>\(L/\lVert\mathbf k\rVert\)</td><td>distance between sheets</td></tr>
+   <tr><td>\(\varphi\)</td><td>phase: moves the sheets along \(\mathbf k\)</td></tr>
+  </table>
+ </div>
+ <div class="inst">
+  <div class="v3" id="v31" style="--h:420px"><div class="ph">Loading 3D view…</div><span class="tag">Points coloured by wave value: lime +, coral −. Drag to rotate</span></div>
+  <div class="ctls">
+   <label class="ctl"><span>k<sub>x</sub> <output for="s31x"></output></span><input type="range" id="s31x" min="-4" max="4" step="1" value="1"></label>
+   <label class="ctl"><span>k<sub>y</sub> <output for="s31y"></output></span><input type="range" id="s31y" min="-4" max="4" step="1" value="2"></label>
+   <label class="ctl"><span>k<sub>z</sub> <output for="s31z"></output></span><input type="range" id="s31z" min="-4" max="4" step="1" value="0"></label>
+   <label class="chk"><input type="checkbox" id="s31c" checked> Show crests only</label>
+   <label class="chk"><input type="checkbox" id="s31a" checked> Animate phase</label>
+  </div>
+  <p class="read" id="r31"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="ct.html"><span>← Previous</span>CT slices</a><a class="nx" href="volume.html"><span>Next →</span>Volume spectra</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/views3d.js"></script>
+</body>
+</html>

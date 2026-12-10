@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The DFT · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html" class="on">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html" class="on" aria-current="page">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html" class="on" aria-current="page">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">1D · Signals in time · lesson 6 of 18</p>
+<article class="lesson" id="dft">
+ <div class="txt">
+  <h3>The discrete Fourier transform: 16 numbers in, 16 numbers out</h3>
+  <p>Computers store samples, not continuous curves. The DFT compares \(N\) samples with \(N\) sampled waves. Writing out all \(N\) comparisons gives a matrix multiplication \(X=Wx\): row \(k\) of the matrix is test wave \(k\). Nothing is lost, because the inverse DFT gets the samples back exactly.</p>
+  <p><b>Shift theorem:</b> moving the samples in a circle leaves every \(|X_k|\) unchanged and rotates each phase by an amount proportional to \(k\). Magnitude says <em>what</em> is there. Phase says <em>where</em> it is.</p>
+  <div class="eq">$$X_k=\sum_{n=0}^{N-1}x_n\,e^{-i2\pi kn/N}\qquad x_n=\frac1N\sum_{k=0}^{N-1}X_k\,e^{+i2\pi kn/N}$$</div>
+  <div class="eq">$$x_{n-m}\;\longleftrightarrow\;X_k\,e^{-i2\pi km/N}$$</div>
+  <div class="eq">$$X_{N-k}=\overline{X_k}\ \ (\text{real }x)\qquad \sum_n|x_n|^2=\frac1N\sum_k|X_k|^2$$</div>
+  <table class="sym">
+   <tr><td>\(N\)</td><td>number of samples (here 16)</td></tr>
+   <tr><td>\(x_n\)</td><td>sample number \(n=0,\dots,N-1\)</td></tr>
+   <tr><td>\(X_k\)</td><td>coefficient \(k\): how much of “\(k\) cycles across the window”</td></tr>
+   <tr><td>\(W_{kn}=e^{-i2\pi kn/N}\)</td><td>entry of the DFT matrix (heat maps below)</td></tr>
+   <tr><td>\(m\)</td><td>shift in samples</td></tr>
+   <tr><td>\(\overline{X_k}\)</td><td>complex conjugate (flip the sign of the imaginary part)</td></tr>
+  </table>
+  <p class="hint">Real input means \(X_{N-k}\) mirrors \(X_k\). Bins above \(N/2\) are the negative frequencies, so 16 real samples carry only 9 distinct magnitudes.</p>
+ </div>
+ <div class="inst">
+  <canvas class="pl" id="c6x" style="--h:200px;touch-action:none;cursor:ns-resize" aria-label="Drag samples up and down"></canvas>
+  <div class="g2"><canvas class="pl" id="c6m" style="--h:150px;cursor:pointer" aria-label="Magnitudes; click a bar"></canvas><canvas class="pl" id="c6p" style="--h:150px" aria-label="Phases"></canvas></div>
+  <canvas class="pl" id="c6W" style="--h:190px" aria-label="DFT matrix real and imaginary parts"></canvas>
+  <div class="ctls">
+   <label class="ctl"><span>Preset</span><select id="s6pre"><option value="mix">Two cosines</option><option value="impulse">Single spike</option><option value="cos2">cos, k = 2</option><option value="sin2">sin, k = 2</option><option value="box">Box of 4</option><option value="ramp">Ramp</option><option value="rand">Random</option></select></label>
+   <label class="ctl"><span>Highlight bin k <output for="s6k"></output></span><input type="range" id="s6k" min="0" max="15" step="1" value="1"></label>
+   <label class="ctl"><span>Keep largest K coefficients <output for="s6K"></output></span><input type="range" id="s6K" min="1" max="16" step="1" value="16"></label>
+   <div class="btns"><button id="b6l" aria-label="Shift left">◀ Shift</button><button id="b6r" aria-label="Shift right">Shift ▶</button></div>
+  </div>
+  <p class="read" id="r6"></p>
+  <p class="hint">Drag the dots up and down. Rings show the signal rebuilt from only the K largest coefficients. Thin curves show the test wave for bin k.</p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="winding.html"><span>← Previous</span>Winding</a><a class="nx" href="sampling.html"><span>Next →</span>Aliasing</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

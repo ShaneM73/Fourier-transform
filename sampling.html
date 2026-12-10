@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aliasing · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html" class="on">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html" class="on" aria-current="page">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html" class="on" aria-current="page">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">1D · Signals in time · lesson 7 of 18</p>
+<article class="lesson" id="sampling">
+ <div class="txt">
+  <h3>Sampling and aliasing: when fast waves pretend to be slow</h3>
+  <p>Sampling at rate \(f_s\) cannot tell a tone at \(f\) apart from tones at \(f\pm f_s, f\pm 2f_s,\dots\): they pass through exactly the same sample points. Only frequencies below the <b>Nyquist limit</b> \(f_s/2\) come through unambiguously. Anything faster folds back and appears as a false low frequency, an alias. This is why wagon wheels seem to spin backwards on film, and why audio is filtered before it is sampled.</p>
+  <div class="eq">$$x_n=x\!\left(\tfrac{n}{f_s}\right),\qquad f_{\text{alias}}=\left|\,f-m f_s\right|,\ m=\operatorname{round}\!\left(\tfrac{f}{f_s}\right),\qquad f_s>2f_{\max}$$</div>
+  <table class="sym">
+   <tr><td>\(f_s\)</td><td>sampling rate: samples per second</td></tr>
+   <tr><td>\(n/f_s\)</td><td>the time of sample \(n\)</td></tr>
+   <tr><td>\(m\)</td><td>which copy of the spectrum lands nearest zero</td></tr>
+   <tr><td>\(f_s/2\)</td><td>Nyquist frequency: the highest frequency you can capture</td></tr>
+  </table>
+ </div>
+ <div class="inst">
+  <canvas class="pl" id="c7t" style="--h:210px" aria-label="Tone, samples and alias"></canvas>
+  <canvas class="pl" id="c7f" style="--h:150px" aria-label="Frequency axis with replicas"></canvas>
+  <div class="ctls">
+   <label class="ctl"><span>Tone frequency f <output for="s7f"></output></span><input type="range" id="s7f" min="0" max="20" step="0.1" value="9" data-d="1" data-u=" Hz"></label>
+   <label class="ctl"><span>Sampling rate f<sub>s</sub> <output for="s7s"></output></span><input type="range" id="s7s" min="2" max="40" step="1" value="10" data-u=" Hz"></label>
+  </div>
+  <p class="read" id="r7"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="dft.html"><span>← Previous</span>The DFT</a><a class="nx" href="uncertainty.html"><span>Next →</span>Uncertainty</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

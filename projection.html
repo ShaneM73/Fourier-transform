@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projection · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html" class="on">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html" class="on" aria-current="page">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html" class="on" aria-current="page">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">1D · Signals in time · lesson 4 of 18</p>
+<article class="lesson" id="projection">
+ <div class="txt">
+  <h3>The transform is “multiply and average”</h3>
+  <p>To measure how much of frequency \(k\) is in a signal, multiply the signal by a test cosine and a test sine at \(k\), then average each product. When the signal contains that frequency, the product stays mostly on one side of zero and leaves a net area. Other frequencies swing above and below zero and cancel out. This cancellation is <b>orthogonality</b>.</p>
+  <p>A cosine test alone is blind to a sine at the same frequency: their product averages to exactly zero. To catch every phase you need both tests, and the complex exponential packs them into one.</p>
+  <div class="eq">$$X(k)=\int_0^1 x(t)\,e^{-i2\pi k t}\,dt$$</div>
+  <div class="eq">$$=\underbrace{\int_0^1 x(t)\cos(2\pi k t)\,dt}_{\text{real part}}\;-\;i\underbrace{\int_0^1 x(t)\sin(2\pi k t)\,dt}_{\text{imaginary part}}$$</div>
+  <div class="eq">$$\int_0^1\cos(2\pi m t)\cos(2\pi n t)\,dt=\begin{cases}\tfrac12 & m=n\neq0\\ 0 & m\neq n\end{cases}$$</div>
+  <table class="sym">
+   <tr><td>\(k\)</td><td>test frequency (cycles in the 1-second window)</td></tr>
+   <tr><td>\(X(k)\)</td><td>complex result; for \(x=A\cos(2\pi k t+\varphi)\) it equals \(\tfrac A2 e^{i\varphi}\)</td></tr>
+   <tr><td>\(|X(k)|,\ \arg X(k)\)</td><td>half the amplitude, and the phase</td></tr>
+   <tr><td>\(m,n\)</td><td>two whole-number frequencies</td></tr>
+  </table>
+ </div>
+ <div class="inst">
+  <canvas class="pl" id="c4a" style="--h:150px" aria-label="Signal and test cosine"></canvas>
+  <canvas class="pl" id="c4b" style="--h:120px" aria-label="Signal times cosine"></canvas>
+  <canvas class="pl" id="c4c" style="--h:120px" aria-label="Signal times sine"></canvas>
+  <div class="insp" style="grid-template-columns:150px minmax(0,1fr)"><canvas class="pl sq" id="c4z" aria-label="Result in the complex plane"></canvas><p class="read" id="r4"></p></div>
+  <div class="btns"><button data-p4="cos">Cosine at 3 Hz</button><button data-p4="sin">Sine at 3 Hz (cosine test misses it)</button><button data-p4="two">Two tones</button><button data-p4="leak">Test between tones (leakage)</button></div>
+  <div class="ctls">
+   <label class="ctl"><span>Tone 1 amplitude <output for="s4a1"></output></span><input type="range" id="s4a1" min="0" max="1.5" step="0.05" value="1" data-d="2"></label>
+   <label class="ctl"><span>Tone 1 frequency <output for="s4f1"></output></span><input type="range" id="s4f1" min="1" max="8" step="1" value="3" data-u=" Hz"></label>
+   <label class="ctl"><span>Tone 1 phase <output for="s4p1"></output></span><input type="range" id="s4p1" min="-180" max="180" step="5" value="0" data-u="°"></label>
+   <label class="ctl"><span>Tone 2 amplitude <output for="s4a2"></output></span><input type="range" id="s4a2" min="0" max="1.5" step="0.05" value="0" data-d="2"></label>
+   <label class="ctl"><span>Tone 2 frequency <output for="s4f2"></output></span><input type="range" id="s4f2" min="1" max="8" step="1" value="5" data-u=" Hz"></label>
+   <label class="ctl"><span>Tone 2 phase <output for="s4p2"></output></span><input type="range" id="s4p2" min="-180" max="180" step="5" value="0" data-u="°"></label>
+   <label class="ctl"><span>Test frequency k <output for="s4k"></output></span><input type="range" id="s4k" min="0" max="10" step="0.05" value="3" data-d="2" data-u=" Hz"></label>
+  </div>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="series.html"><span>← Previous</span>Fourier series</a><a class="nx" href="winding.html"><span>Next →</span>Winding</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

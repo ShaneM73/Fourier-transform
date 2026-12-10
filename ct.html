@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CT slices · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html" class="on">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html" class="on" aria-current="page">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html" class="on" aria-current="page">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">2D · Images · lesson 14 of 18</p>
+<div class="uplbar"><label>Use your own picture: <input type="file" id="upl" accept="image/*"></label><span class="hint" id="uplmsg">It becomes 128 × 128 greyscale and never leaves your browser.</span></div>
+<article class="lesson" id="ct">
+ <div class="txt">
+  <h3>Projection–slice: how a CT scanner sees inside</h3>
+  <p>An X-ray passing through the body measures a sum along a line. One full set of parallel rays gives a <b>projection</b> \(p_\theta(s)\). The projection–slice theorem says that the 1D Fourier transform of that projection equals one straight slice, through the centre, of the 2D Fourier transform of the image. Rotate the scanner and you fill in the 2D spectrum one slice at a time, then invert it to get the picture.</p>
+  <div class="eq">$$p_\theta(s)=\int f(s\,\mathbf n_\theta+t\,\mathbf n_\theta^{\perp})\,dt\qquad P_\theta(\omega)=F(\omega\cos\theta,\ \omega\sin\theta)$$</div>
+  <table class="sym">
+   <tr><td>\(\theta\)</td><td>angle of the detector</td></tr>
+   <tr><td>\(\mathbf n_\theta=(\cos\theta,\sin\theta)\)</td><td>direction along the detector</td></tr>
+   <tr><td>\(s,\ t\)</td><td>position on the detector, and position along a ray</td></tr>
+   <tr><td>\(P_\theta(\omega)\)</td><td>1D transform of the projection</td></tr>
+   <tr><td>\(F\)</td><td>2D transform of the image, read along the line at angle \(\theta\)</td></tr>
+  </table>
+ </div>
+ <div class="inst">
+  <div class="g2">
+   <figure><canvas class="pl sq" id="c26i"></canvas><figcaption>Rays (thin) sum along t; detector axis s (bold)</figcaption></figure>
+   <figure><canvas class="pl sq" id="c26s"></canvas><figcaption>2D spectrum with the matching slice</figcaption></figure>
+  </div>
+  <canvas class="pl" id="c26p" style="--h:130px" aria-label="Projection"></canvas>
+  <canvas class="pl" id="c26c" style="--h:160px" aria-label="Comparison of spectra"></canvas>
+  <div class="ctls">
+   <label class="ctl"><span>Image</span><select id="s26img" class="imgsel" data-v="shapes"></select></label>
+   <label class="ctl"><span>Angle θ <output for="s26th"></output></span><input type="range" id="s26th" min="0" max="179" step="1" value="30" data-u="°"></label>
+  </div>
+  <p class="read" id="r26"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="dct.html"><span>← Previous</span>DCT &amp; JPEG</a><a class="nx" href="waves3d.html"><span>Next →</span>3D plane waves</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image spectra · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html" class="on">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html" class="on" aria-current="page">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html" class="on" aria-current="page">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">2D · Images · lesson 10 of 18</p>
+<div class="uplbar"><label>Use your own picture: <input type="file" id="upl" accept="image/*"></label><span class="hint" id="uplmsg">It becomes 128 × 128 greyscale and never leaves your browser.</span></div>
+<article class="lesson" id="spectrum2d">
+ <div class="txt">
+  <h3>An image's spectrum: magnitude says what, phase says where</h3>
+  <p>The 2D DFT runs a 1D DFT along every row and then along every column. In the centred display, low frequencies (smooth shading) sit in the middle and fine detail sits towards the edges. Brightness uses a log scale, because the zero-frequency term is enormous.</p>
+  <p>Read the patterns. A sharp edge makes a streak <b>perpendicular</b> to the edge. Rotate the image and the spectrum rotates with it. <b>Shift</b> the image and the magnitude stays exactly the same while the phase changes. The location of every object is stored in the phase.</p>
+  <div class="eq">$$F(u,v)=\sum_{x=0}^{N-1}\sum_{y=0}^{N-1}f(x,y)\,e^{-i2\pi(ux+vy)/N}$$</div>
+  <div class="eq">$$f(x,y)=\frac1{N^2}\sum_{u,v}F(u,v)\,e^{+i2\pi(ux+vy)/N}$$</div>
+  <div class="eq">$$f(x-a,\,y-b)\ \longleftrightarrow\ F(u,v)\,e^{-i2\pi(ua+vb)/N}$$</div>
+  <table class="sym">
+   <tr><td>\(f(x,y)\)</td><td>pixel brightness</td></tr>
+   <tr><td>\(F(u,v)\)</td><td>complex weight of stripe pattern \((u,v)\)</td></tr>
+   <tr><td>\(|F|\)</td><td>contrast of that pattern (middle panel, \(\log(1+|F|)\))</td></tr>
+   <tr><td>\(\arg F\)</td><td>slide of that pattern (right panel, colour = angle)</td></tr>
+   <tr><td>\(a,b\)</td><td>shift in pixels; it only adds a phase ramp</td></tr>
+  </table>
+  <p class="hint">Click anywhere on the magnitude panel to see which stripe pattern that point stands for.</p>
+ </div>
+ <div class="inst">
+  <div class="g3">
+   <figure><canvas class="pl sq" id="c22i"></canvas><figcaption>Image f(x, y)</figcaption></figure>
+   <figure><canvas class="pl sq" id="c22m" style="cursor:crosshair"></canvas><figcaption>Magnitude log(1+|F|), centred</figcaption></figure>
+   <figure><canvas class="pl sq" id="c22p"></canvas><figcaption>Phase ∠F (hue = angle)</figcaption></figure>
+  </div>
+  <div class="insp"><canvas class="pl sq" id="c22b"></canvas><p class="read" id="r22k"></p></div>
+  <div class="ctls">
+   <label class="ctl"><span>Image</span><select id="s22img" class="imgsel" data-v="shapes"></select></label>
+   <label class="ctl"><span>Shift x <output for="s22dx"></output></span><input type="range" id="s22dx" min="-64" max="64" step="1" value="0" data-u=" px"></label>
+   <label class="ctl"><span>Shift y <output for="s22dy"></output></span><input type="range" id="s22dy" min="-64" max="64" step="1" value="0" data-u=" px"></label>
+   <label class="ctl"><span>Rotate <output for="s22rot"></output></span><input type="range" id="s22rot" min="0" max="180" step="5" value="0" data-u="°"></label>
+   <label class="chk"><input type="checkbox" id="s22w" checked> Dim phase where |F| is tiny</label>
+  </div>
+  <p class="read" id="r22"></p>
+  <div class="v3" id="v22s" style="--h:300px"><div class="ph">Loading 3D view…</div><span class="tag">Magnitude as a landscape. Drag to rotate</span></div>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="waves2d.html"><span>← Previous</span>Plane waves</a><a class="nx" href="filter.html"><span>Next →</span>Filtering</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/views3d.js"></script>
+</body>
+</html>

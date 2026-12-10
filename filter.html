@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filtering · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html" class="on">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html" class="on" aria-current="page">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html" class="on" aria-current="page">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">2D · Images · lesson 11 of 18</p>
+<div class="uplbar"><label>Use your own picture: <input type="file" id="upl" accept="image/*"></label><span class="hint" id="uplmsg">It becomes 128 × 128 greyscale and never leaves your browser.</span></div>
+<article class="lesson" id="filter">
+ <div class="txt">
+  <h3>Filtering: multiply the spectrum, blur or sharpen the image</h3>
+  <p>Blurring an image means averaging each pixel with its neighbours, which is a convolution. In the frequency domain, convolution becomes simple multiplication. A <b>low-pass</b> mask keeps the centre of the spectrum and throws away the fine detail. A <b>high-pass</b> mask keeps only the edges. A <b>band-pass</b> mask keeps one range of scales.</p>
+  <p>A hard-edged (“ideal”) mask makes ripples around edges, the 2D Gibbs effect. A smooth Gaussian mask avoids them.</p>
+  <div class="eq">$$(f*h)(x,y)=\sum_{a,b}f(a,b)\,h(x-a,\,y-b)\ \longleftrightarrow\ F(u,v)\,H(u,v)$$</div>
+  <div class="eq">$$H_{\text{low}}(u,v)=e^{-\rho^2/(2r^2)},\quad \rho=\sqrt{u^2+v^2},\qquad H_{\text{high}}=1-H_{\text{low}}$$</div>
+  <table class="sym">
+   <tr><td>\(*\)</td><td>convolution: slide \(h\) over \(f\) and take weighted sums</td></tr>
+   <tr><td>\(h,\ H\)</td><td>the filter kernel and its spectrum (the mask)</td></tr>
+   <tr><td>\(\rho\)</td><td>distance from the spectrum's centre = spatial frequency</td></tr>
+   <tr><td>\(r\)</td><td>cutoff radius in cycles per image</td></tr>
+  </table>
+ </div>
+ <div class="inst">
+  <div class="g3">
+   <figure><canvas class="pl sq" id="c23i"></canvas><figcaption>Original</figcaption></figure>
+   <figure><canvas class="pl sq" id="c23m"></canvas><figcaption>Spectrum × mask</figcaption></figure>
+   <figure><canvas class="pl sq" id="c23o"></canvas><figcaption>Inverse transform</figcaption></figure>
+  </div>
+  <div class="ctls">
+   <label class="ctl"><span>Image</span><select id="s23img" class="imgsel" data-v="letters"></select></label>
+   <label class="ctl"><span>Filter</span><select id="s23type"><option value="low">Low-pass (blur)</option><option value="high">High-pass (edges)</option><option value="band">Band-pass</option></select></label>
+   <label class="ctl"><span>Radius r <output for="s23r"></output></span><input type="range" id="s23r" min="1" max="64" step="1" value="12"></label>
+   <label class="ctl"><span>Band width <output for="s23w"></output></span><input type="range" id="s23w" min="2" max="30" step="1" value="8"></label>
+   <label class="chk"><input type="checkbox" id="s23soft"> Smooth Gaussian edge</label>
+  </div>
+  <p class="read" id="r23"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="spectrum2d.html"><span>← Previous</span>Image spectra</a><a class="nx" href="phase.html"><span>Next →</span>Phase matters</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
