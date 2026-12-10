@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCT & JPEG · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html" class="on">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html" class="on" aria-current="page">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html" class="on" aria-current="page">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">2D · Images · lesson 13 of 18</p>
+<div class="uplbar"><label>Use your own picture: <input type="file" id="upl" accept="image/*"></label><span class="hint" id="uplmsg">It becomes 128 × 128 greyscale and never leaves your browser.</span></div>
+<article class="lesson wide" id="dct">
+ <div class="cols">
+  <div>
+   <h3>DCT and JPEG: cosines only, and still nothing lost</h3>
+   <p>JPEG cuts an image into 8 × 8 blocks and gives each block 64 cosine coefficients. Real cosines are enough, with no sines and no separate phase, because the DCT treats the block as if it were mirrored at its edges. That even extension has no jumps at the block border, and its basis is complete on the 64 pixels. The position information sits in the <b>signs</b> of the coefficients.</p>
+   <p>The simplest case is two pixels. The DCT just rotates the axes by 45°: \(C_0\) measures the average and \(C_1\) the difference. Swapping the pixels flips the sign of \(C_1\). Keep only its magnitude and you can no longer tell which pixel was bright.</p>
+   <div class="eq">$$C_0=\frac{a+b}{\sqrt2},\qquad C_1=\frac{a-b}{\sqrt2}$$</div>
+   <p>The transform loses nothing: 64 pixels become 64 coefficients. The loss comes in the next step, when each coefficient is divided by a step size \(Q(u,v)\) and rounded. Fine-detail coefficients get large steps, so most of them round to zero, and long runs of zeros compress very well.</p>
+  </div>
+  <div>
+   <div class="eq">$$C(u,v)=\alpha_u\alpha_v\sum_{x=0}^{7}\sum_{y=0}^{7}f(x,y)\cos\!\left[\frac{(2x+1)u\pi}{16}\right]\cos\!\left[\frac{(2y+1)v\pi}{16}\right]$$</div>
+   <div class="eq">$$\hat C(u,v)=\operatorname{round}\!\left(\frac{C(u,v)}{Q(u,v)}\right),\qquad \text{decode: }\ \tilde f=\mathrm{IDCT}\big(\hat C\cdot Q\big)$$</div>
+   <table class="sym">
+    <tr><td>\(f(x,y)\)</td><td>pixel value minus 128 (JPEG centres values on zero)</td></tr>
+    <tr><td>\(u,v\)</td><td>horizontal and vertical frequency, 0…7</td></tr>
+    <tr><td>\(\alpha_0=\sqrt{1/8},\ \alpha_{k>0}=\tfrac12\)</td><td>scaling that makes the basis orthonormal</td></tr>
+    <tr><td>\(C(u,v)\)</td><td>DCT coefficient; \(C(0,0)\) is 8 × the block average</td></tr>
+    <tr><td>\(Q(u,v)\)</td><td>quantisation step from JPEG's luminance table, scaled by quality</td></tr>
+    <tr><td>\(\hat C\)</td><td>the whole numbers actually stored</td></tr>
+   </table>
+   <p class="hint">Why not the DFT? A DFT treats the block as repeating, so the left edge meets the right edge with a jump. That jump spreads energy into high frequencies, which then get quantised away. The DCT's mirroring avoids it, and its coefficients are real.</p>
+  </div>
+ </div>
+ <div class="inst">
+  <div class="g2" style="align-items:center">
+   <canvas class="pl sq" id="c25" style="max-width:340px;justify-self:center" aria-label="Two-pixel DCT as a rotation of axes"></canvas>
+   <div style="display:grid;gap:10px">
+    <canvas class="pl" id="c25px" style="--h:84px"></canvas>
+    <div class="ctls">
+     <label class="ctl"><span>Pixel a <output for="s25a"></output></span><input type="range" id="s25a" min="0" max="255" step="1" value="200"></label>
+     <label class="ctl"><span>Pixel b <output for="s25b"></output></span><input type="range" id="s25b" min="0" max="255" step="1" value="60"></label>
+    </div>
+    <div class="btns"><button id="b25s">Swap pixels</button><label class="chk"><input type="checkbox" id="s25m"> Keep only |C₁|</label></div>
+    <p class="read" id="r25"></p>
+   </div>
+  </div>
+  <div class="g3">
+   <figure><canvas class="pl sq" id="c25src" style="cursor:pointer"></canvas><figcaption>Source: click a block to inspect it</figcaption></figure>
+   <figure><canvas class="pl sq" id="c25out"></canvas><figcaption>After JPEG-style quantisation</figcaption></figure>
+   <figure><canvas class="pl sq" id="c25basis"></canvas><figcaption id="c25bcap">The 64 DCT basis images (u across, v down)</figcaption></figure>
+  </div>
+  <div class="g3">
+   <figure><canvas class="pl sq" id="g1"></canvas><figcaption>1 · Block pixels</figcaption></figure>
+   <figure><canvas class="pl sq" id="g2"></canvas><figcaption>2 · DCT coefficients (no loss yet)</figcaption></figure>
+   <figure><canvas class="pl sq" id="g3"></canvas><figcaption>3 · Step sizes Q(u, v)</figcaption></figure>
+   <figure><canvas class="pl sq" id="g4"></canvas><figcaption>4 · Rounded C/Q: the only lossy step</figcaption></figure>
+   <figure><canvas class="pl sq" id="g5"></canvas><figcaption>5 · Rebuilt block (IDCT of Ĉ·Q)</figcaption></figure>
+   <figure><canvas class="pl sq" id="g6"></canvas><figcaption>6 · Error: rebuilt − original</figcaption></figure>
+  </div>
+  <div class="ctls">
+   <label class="ctl"><span>Image</span><select id="s25img" class="imgsel" data-v="texture"></select></label>
+   <label class="ctl"><span>Quality <output for="s25q"></output></span><input type="range" id="s25q" min="1" max="100" step="1" value="40"></label>
+  </div>
+  <p class="read" id="r25j"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="phase.html"><span>← Previous</span>Phase matters</a><a class="nx" href="ct.html"><span>Next →</span>CT slices</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

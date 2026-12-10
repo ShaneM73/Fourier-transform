@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier series · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html" class="on">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html" class="on" aria-current="page">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html" class="on" aria-current="page">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">1D · Signals in time · lesson 3 of 18</p>
+<article class="lesson" id="series">
+ <div class="txt">
+  <h3>Circles on circles: building any periodic shape</h3>
+  <p>Chain rotating arrows together, each turning at a whole-number multiple of the base frequency, and the tip can trace almost any repeating shape. The Fourier coefficient \(c_n\) fixes the <b>length</b> and <b>starting angle</b> of arrow \(n\). Sharp corners need many fast, small circles. Near a jump, the sum always overshoots by about 9% of the jump, however many terms you add. This is the Gibbs phenomenon.</p>
+  <div class="eq">$$x(t)=\sum_{n=-\infty}^{\infty}c_n\,e^{i2\pi n t/T}\qquad c_n=\frac1T\int_0^T x(t)\,e^{-i2\pi n t/T}\,dt$$</div>
+  <div class="eq">$$x(t)=a_0+\sum_{n=1}^{\infty}A_n\cos\!\left(\frac{2\pi n t}{T}+\varphi_n\right),\quad A_n=2|c_n|,\ \varphi_n=\arg c_n$$</div>
+  <table class="sym">
+   <tr><td>\(T\)</td><td>period of the repeating shape (here \(T=1\))</td></tr>
+   <tr><td>\(n\)</td><td>harmonic number: arrow \(n\) turns \(n\) times per period</td></tr>
+   <tr><td>\(c_n\)</td><td>complex coefficient: the overlap of \(x\) with harmonic \(n\)</td></tr>
+   <tr><td>\(A_n,\ \varphi_n\)</td><td>circle radius and starting angle of harmonic \(n\)</td></tr>
+   <tr><td>\(a_0=c_0\)</td><td>the average value (the zero-frequency “DC” term)</td></tr>
+  </table>
+  <p>For the square wave only the odd harmonics appear:</p>
+  <div class="eq">$$\mathrm{sq}(t)=\frac4\pi\left(\sin 2\pi t+\tfrac13\sin 6\pi t+\tfrac15\sin 10\pi t+\cdots\right)$$</div>
+ </div>
+ <div class="inst">
+  <canvas class="pl" id="c3" style="--h:320px" aria-label="Epicycles drawing a wave"></canvas>
+  <canvas class="pl" id="c3d" style="--h:150px;display:none;touch-action:none;cursor:crosshair" aria-label="Draw one period here"></canvas>
+  <canvas class="pl" id="c3b" style="--h:130px" aria-label="Harmonic amplitudes"></canvas>
+  <div class="ctls">
+   <label class="ctl"><span>Shape</span><select id="s3w"><option value="square">Square wave</option><option value="saw">Sawtooth</option><option value="tri">Triangle</option><option value="pulse">Pulse train (25%)</option><option value="draw">Draw your own</option></select></label>
+   <label class="ctl"><span>Harmonics N <output for="s3N"></output></span><input type="range" id="s3N" min="1" max="60" step="1" value="7"></label>
+   <label class="ctl"><span>Speed <output for="s3sp"></output></span><input type="range" id="s3sp" min="0" max="2" step="0.1" value="1" data-d="1" data-u="×"></label>
+   <label class="chk"><input type="checkbox" id="s3t" checked> Show target shape</label>
+  </div>
+  <p class="read" id="r3"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="complex.html"><span>← Previous</span>Why i</a><a class="nx" href="projection.html"><span>Next →</span>Projection</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

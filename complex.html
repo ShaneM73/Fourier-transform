@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why i · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html" class="on">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html" class="on" aria-current="page">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html" class="on" aria-current="page">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">1D · Signals in time · lesson 2 of 18</p>
+<article class="lesson" id="complex">
+ <div class="txt">
+  <h3>Why the transform contains \(i\): one number holds both cosine and sine</h3>
+  <p>Euler's formula turns a point moving around the unit circle into a single complex number. Plot that point against time and you get a <b>helix</b>. Look at the helix from the side and you see a cosine. Look from below and you see a sine. One complex coefficient therefore records two real numbers at once: how much cosine and how much sine. That is the same as recording amplitude and phase.</p>
+  <p>A negative frequency is a helix that turns the other way. Add the \(+f\) and \(-f\) helices: the imaginary parts cancel and a plain real cosine is left. This is why the spectrum of any real signal is mirror-symmetric.</p>
+  <div class="eq">$$e^{i\theta}=\cos\theta+i\sin\theta$$</div>
+  <div class="eq">$$\cos\theta=\tfrac12\left(e^{i\theta}+e^{-i\theta}\right)\qquad \sin\theta=\tfrac{1}{2i}\left(e^{i\theta}-e^{-i\theta}\right)$$</div>
+  <table class="sym">
+   <tr><td>\(i\)</td><td>the imaginary unit, \(i^2=-1\); multiplying by \(i\) rotates a number by 90°</td></tr>
+   <tr><td>\(e\)</td><td>Euler's number ≈ 2.718; \(e^{i\theta}\) is the point at angle \(\theta\) on the unit circle</td></tr>
+   <tr><td>\(\theta=2\pi f t\)</td><td>the angle reached after time \(t\) at frequency \(f\)</td></tr>
+   <tr><td>\(\operatorname{Re},\operatorname{Im}\)</td><td>real and imaginary parts: the shadows on the two walls</td></tr>
+  </table>
+  <p class="hint">Complex numbers are a convenience, not a necessity: you could carry separate cosine and sine coefficients instead. But the complex form makes shifting, filtering and convolution one-line rules.</p>
+ </div>
+ <div class="inst">
+  <div class="v3" id="v12" style="--h:420px"><div class="ph">Loading 3D view…</div><span class="tag">Drag to rotate</span></div>
+  <div class="ctls">
+   <label class="ctl"><span>Frequency f <output for="s12f"></output></span><input type="range" id="s12f" min="-2" max="2" step="0.05" value="1" data-d="2" data-u=" Hz"></label>
+   <label class="chk"><input type="checkbox" id="s12c"> Add the −f helix and their average</label>
+   <div class="btns"><button id="b12">Pause</button></div>
+  </div>
+  <p class="read">Light green: \(e^{i2\pi ft}\) in 3D (time, Re, Im). Green wall: real part \(=\cos\). Coral floor: imaginary part \(=\sin\). End wall: the circle traced in the complex plane. With the −f helix on, the white curve is \(\tfrac12(e^{+i\theta}+e^{-i\theta})\): it lies flat in the real plane.</p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="sinusoid.html"><span>← Previous</span>One wave</a><a class="nx" href="series.html"><span>Next →</span>Fourier series</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/views3d.js"></script>
+</body>
+</html>

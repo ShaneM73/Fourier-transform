@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<header class="hero band">
+ <div class="wrap">
+  <h1>The Fourier transform, from a line to a volume</h1>
+  <p>Any signal can be rebuilt from plain waves: a sound, a photograph, an MRI scan. The Fourier transform tells you which waves you need, how strong each one is, and how far each one is shifted. Each idea below is a live instrument. Drag the sliders, draw on the plots, rotate the 3D views.</p>
+  <a class="go" href="sinusoid.html">Start with one wave</a>
+  <div class="hero-fig"><canvas id="hero" aria-label="Rotating circles adding up to a square wave"></canvas><div class="hero-cap" id="heroCap"></div></div>
+ </div>
+</header>
+<section class="band" id="course"><div class="wrap"><h2>The course: 18 short lessons</h2><div class="map"><div><h3>1D · Signals in time</h3><p>Start with a single wave. Then see why the transform needs complex numbers, build shapes out of circles, and watch the transform find the frequencies hidden in a signal.</p><ol><li><a href="sinusoid.html"><b>One wave</b><span>Amplitude, frequency and phase of a single rotating arrow.</span></a></li><li><a href="complex.html"><b>Why i</b><span>The helix behind e^{iθ}, and what negative frequency means.</span></a></li><li><a href="series.html"><b>Fourier series</b><span>Circles on circles draw square, saw and your own shapes.</span></a></li><li><a href="projection.html"><b>Projection</b><span>Multiply and average: why both sine and cosine tests are needed.</span></a></li><li><a href="winding.html"><b>Winding</b><span>Wrap a signal around a circle; its balance point finds the frequencies.</span></a></li><li><a href="dft.html"><b>The DFT</b><span>16 draggable samples, the DFT matrix and the shift theorem.</span></a></li><li><a href="sampling.html"><b>Aliasing</b><span>The Nyquist limit and false frequencies.</span></a></li><li><a href="uncertainty.html"><b>Uncertainty</b><span>Why narrow pulses have wide spectra.</span></a></li></ol></div><div><h3>2D · Images</h3><p>In 2D the basic wave is a pattern of stripes with a direction and a spacing. Each point of a 2D spectrum stands for one stripe pattern. Its brightness is the pattern’s contrast, and its phase is how far the stripes are slid.</p><ol><li><a href="waves2d.html"><b>Plane waves</b><span>A 2D frequency is an arrow across stripes.</span></a></li><li><a href="spectrum2d.html"><b>Image spectra</b><span>Magnitude says what, phase says where.</span></a></li><li><a href="filter.html"><b>Filtering</b><span>Blur and sharpen by multiplying the spectrum.</span></a></li><li><a href="phase.html"><b>Phase matters</b><span>Swap magnitude and phase between two images.</span></a></li><li><a href="dct.html"><b>DCT &amp; JPEG</b><span>Two pixels, 64 basis images and the JPEG pipeline.</span></a></li><li><a href="ct.html"><b>CT slices</b><span>The projection–slice theorem behind CT scanners.</span></a></li></ol></div><div><h3>3D · Volumes</h3><p>In 3D the basic wave is a stack of parallel sheets, and its frequency is a wave vector pointing through them. The spectrum of a volume is itself a volume, a “reciprocal space” where small things become big and repeating things become lattices.</p><ol><li><a href="waves3d.html"><b>3D plane waves</b><span>Wave sheets travelling along k.</span></a></li><li><a href="volume.html"><b>Volume spectra</b><span>Lattices, balls, slabs and helices in reciprocal space.</span></a></li></ol></div><div><h3>More · Uses &amp; history</h3><p>Where these ideas do real work today, and the heat problem that started them.</p><ol><li><a href="uses.html"><b>Real-world uses</b><span>MRI, crystallography, compression and physics.</span></a></li><li><a href="heat.html"><b>Origin: heat</b><span>Fourier’s heat equation, where it all began.</span></a></li></ol></div></div></div></section>
+<section class="band" id="idea" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="cols">
+  <div>
+   <h2>One question, asked in 1, 2 and 3 dimensions</h2>
+   <p>The question is <em>how much of each wave is in my signal?</em> The transform answers it by comparing the signal with a wave of every frequency. The comparison is an inner product: multiply the two and add up the result. Each answer is a complex number. Its size tells you <b>how much</b> of that wave there is. Its angle tells you <b>where</b> the wave's crests sit.</p>
+   <p>Going from 1D to 3D changes only how many coordinates the signal has and how many frequency numbers you need. The formula stays the same, and so do the ideas behind it: phase, symmetry, the trade-off between narrow and wide, shifting and filtering.</p>
+  </div>
+  <div>
+   <div class="eq">$$\hat f(\boldsymbol{\xi})=\int_{\mathbb{R}^d} f(\mathbf{x})\,e^{-i2\pi\,\boldsymbol{\xi}\cdot\mathbf{x}}\,d\mathbf{x}\qquad f(\mathbf{x})=\int_{\mathbb{R}^d}\hat f(\boldsymbol{\xi})\,e^{+i2\pi\,\boldsymbol{\xi}\cdot\mathbf{x}}\,d\boldsymbol{\xi}$$</div>
+   <table class="sym">
+    <tr><td>\(d\)</td><td>number of dimensions: 1 for sound, 2 for images, 3 for volumes</td></tr>
+    <tr><td>\(\mathbf{x}\)</td><td>position: time \(t\), or pixel \((x,y)\), or voxel \((x,y,z)\)</td></tr>
+    <tr><td>\(\boldsymbol{\xi}\)</td><td>frequency vector: how many cycles per unit along each axis</td></tr>
+    <tr><td>\(f(\mathbf{x})\)</td><td>the signal: loudness, brightness, density…</td></tr>
+    <tr><td>\(\hat f(\boldsymbol{\xi})\)</td><td>the spectrum: one complex number per frequency (size = how much, angle = phase)</td></tr>
+    <tr><td>\(e^{-i2\pi\boldsymbol{\xi}\cdot\mathbf{x}}\)</td><td>the test wave of frequency \(\boldsymbol{\xi}\) (a cosine and a sine packed into one complex number)</td></tr>
+    <tr><td>\(\boldsymbol{\xi}\cdot\mathbf{x}\)</td><td>dot product: how far along the wave's direction the point lies</td></tr>
+    <tr><td>\(\int\dots d\mathbf{x}\)</td><td>“add up over every position”: in sampled data this becomes a sum</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="scroll"><table class="cmp">
+  <tr><th>Dimension</th><th>Signal lives on</th><th>Frequency means</th><th>The basic wave looks like</th><th>Where you meet it</th></tr>
+  <tr><td>1D</td><td>time \(t\)</td><td>\(f\) cycles per second (Hz)</td><td>a rotating arrow, or a helix in time</td><td>audio, vibration, radio</td></tr>
+  <tr><td>2D</td><td>pixels \((x,y)\)</td><td>\((u,v)\) cycles per image width and height</td><td>a pattern of tilted stripes</td><td>photos, JPEG, optics, CT</td></tr>
+  <tr><td>3D</td><td>voxels \((x,y,z)\)</td><td>\((k_x,k_y,k_z)\), a wave vector</td><td>parallel sheets through a volume</td><td>MRI, X-ray crystals, fluid simulation</td></tr>
+ </table></div>
+</div></section>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script>{const L=["sinusoid", "complex", "series", "projection", "winding", "dft", "sampling", "uncertainty", "waves2d", "spectrum2d", "filter", "phase", "dct", "ct", "waves3d", "volume", "uses", "heat"],h=location.hash.slice(1);if(L.includes(h))location.replace(h+".html");}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

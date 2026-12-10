@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plane waves · Fourier transform, 1D to 3D</title>
+<meta name="claude:search" content="An interactive Fourier transform course split into short lesson pages, from 1D signals to 2D images and 3D volumes. Each page has typeset equations with symbols explained and live instruments: sliders, draggable plots and rotatable 3D views. A deep-green explorable explanation with a lesson menu and previous and next links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">Fourier, 1D → 3D</a><nav class="chaps" aria-label="Chapters"><a href="sinusoid.html">1D signals in time</a><a href="waves2d.html" class="on">2D images</a><a href="waves3d.html">3D volumes</a><a href="uses.html">More uses &amp; history</a></nav></div></header>
+<div class="shell"><aside class="side" aria-label="Lessons"><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html" class="on" aria-current="page">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></aside>
+<main>
+<details class="drop"><summary>All lessons</summary><div><h4>1D · Signals in time</h4><a href="sinusoid.html">One wave</a><a href="complex.html">Why i</a><a href="series.html">Fourier series</a><a href="projection.html">Projection</a><a href="winding.html">Winding</a><a href="dft.html">The DFT</a><a href="sampling.html">Aliasing</a><a href="uncertainty.html">Uncertainty</a><h4>2D · Images</h4><a href="waves2d.html" class="on" aria-current="page">Plane waves</a><a href="spectrum2d.html">Image spectra</a><a href="filter.html">Filtering</a><a href="phase.html">Phase matters</a><a href="dct.html">DCT &amp; JPEG</a><a href="ct.html">CT slices</a><h4>3D · Volumes</h4><a href="waves3d.html">3D plane waves</a><a href="volume.html">Volume spectra</a><h4>More · Uses &amp; history</h4><a href="uses.html">Real-world uses</a><a href="heat.html">Origin: heat</a></div></details>
+<p class="crumb">2D · Images · lesson 9 of 18</p>
+<p class="chapnote"><b>Two dimensions: images.</b> In 2D the basic wave is a pattern of stripes with a direction and a spacing. Each point of a 2D spectrum stands for one stripe pattern. Its brightness is the pattern’s contrast, and its phase is how far the stripes are slid.</p>
+<article class="lesson" id="waves2d">
+ <div class="txt">
+  <h3>A 2D frequency is an arrow: stripes with a direction and a spacing</h3>
+  <p>A 2D Fourier basis function is a wave that varies along one direction and stays constant along the perpendicular. The pair \((u,v)\) forms the <b>wave vector</b>: it points across the stripes, and its length is the number of cycles across the image. In the spectrum, the wave shows up as two bright dots at \(\pm(u,v)\), mirror images because the image is real.</p>
+  <div class="eq">$$b_{u,v}(x,y)=\cos\!\left(\frac{2\pi}{N}(ux+vy)+\varphi\right)=\operatorname{Re}\,e^{i\varphi}\,e^{i2\pi(ux+vy)/N}$$</div>
+  <table class="sym">
+   <tr><td>\(x,y\)</td><td>pixel column and row (\(y\) grows downward)</td></tr>
+   <tr><td>\(N\)</td><td>image size in pixels (here 128)</td></tr>
+   <tr><td>\(u,v\)</td><td>cycles across the width and the height</td></tr>
+   <tr><td>\(\mathbf k=(u,v)\)</td><td>wave vector: perpendicular to the stripes</td></tr>
+   <tr><td>\(\lambda=N/\lVert\mathbf k\rVert\)</td><td>stripe spacing (wavelength) in pixels</td></tr>
+   <tr><td>\(\varphi\)</td><td>phase: slides the stripes along \(\mathbf k\)</td></tr>
+  </table>
+  <div class="try"><b>Try this</b><ul>
+   <li>Set \(u=4, v=0\) for vertical stripes, then \(u=0, v=4\) for horizontal ones.</li>
+   <li>Tick “Animate phase”: the stripes march along the arrow while the spectrum dots stay put.</li>
+  </ul></div>
+ </div>
+ <div class="inst">
+  <div class="g2">
+   <figure><canvas class="pl sq" id="c21i"></canvas><figcaption>The wave as an image (green = +1, coral = −1) with its wave vector</figcaption></figure>
+   <figure><canvas class="pl sq" id="c21s"></canvas><figcaption>Its spectrum, zoomed to −12…12: two dots at ±(u, v)</figcaption></figure>
+  </div>
+  <div class="v3" id="v21s" style="--h:300px"><div class="ph">Loading 3D view…</div><span class="tag">Same wave as a surface. Drag to rotate</span></div>
+  <div class="ctls">
+   <label class="ctl"><span>u (horizontal cycles) <output for="s21u"></output></span><input type="range" id="s21u" min="-12" max="12" step="1" value="3"></label>
+   <label class="ctl"><span>v (vertical cycles) <output for="s21v"></output></span><input type="range" id="s21v" min="-12" max="12" step="1" value="2"></label>
+   <label class="ctl"><span>Phase φ <output for="s21p"></output></span><input type="range" id="s21p" min="-180" max="180" step="5" value="0" data-u="°"></label>
+   <label class="chk"><input type="checkbox" id="s21a"> Animate phase</label>
+  </div>
+  <p class="read" id="r21"></p>
+ </div>
+</article>
+<nav class="pn" aria-label="Previous and next"><a href="uncertainty.html"><span>← Previous</span>Uncertainty</a><a class="nx" href="spectrum2d.html"><span>Next →</span>Image spectra</a></nav>
+</main></div>
+<footer class="band chap"><div class="wrap"><p style="margin:0">Everything on this page is computed live in your browser: FFTs, DCTs and 3D transforms. Historical dates follow standard accounts of Fourier's work.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/views3d.js"></script>
+</body>
+</html>
