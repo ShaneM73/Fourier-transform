@@ -1,5 +1,7 @@
 # Fourier transform, from a line to a volume
 
+**[Launch the app →](https://shanem73.github.io/Fourier-transform/)**
+
 An interactive teaching web app on the Fourier transform. It moves from 1D signals to 2D images and 3D volumes over 18 short lesson pages. Every lesson pairs typeset equations (KaTeX), with each symbol explained, with live instruments: sliders, draggable plots and rotatable 3D views (three.js).
 
 ## Lessons
